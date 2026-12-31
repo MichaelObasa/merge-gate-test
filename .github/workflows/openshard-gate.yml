@@ -1,0 +1,20 @@
+name: Openshard gate
+on:
+  pull_request:
+  merge_group:
+permissions:
+  contents: read
+  id-token: write
+  pull-requests: write
+jobs:
+  gate:
+    name: Openshard gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: openshard/openshard@ecde83fff9fe130f541213acc67766dce6f96da5
+        with:
+          wait-minutes: 5
